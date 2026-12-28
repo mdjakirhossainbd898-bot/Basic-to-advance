@@ -630,10 +630,10 @@ async function openVideo(i) {
   if (!player) {
     player = new YT.Player('yt', {
       videoId: id,
-      playerVars: { controls: 0, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: 0, autoplay: 0 },
-      events: { onReady: e => { enableIframePipPermission(); }, onStateChange: onState }
+      playerVars: { controls: 0, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: 0, autoplay: 1 },
+      events: { onReady: e => { enableIframePipPermission(); e.target.playVideo(); }, onStateChange: onState }
     });
-  } else { player.cueVideoById(id); enableIframePipPermission(); }
+  } else { player.loadVideoById(id); enableIframePipPermission(); }
   audioOnly = false; syncAudioMode();
 }
 $('#closeBtn').onclick = () => {
